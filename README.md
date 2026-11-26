@@ -5,8 +5,8 @@ This repository builds a custom Universal Developer Image for Red Hat OpenShift 
 ## What this image provides
 
 - Base image: [`registry.redhat.io/devspaces/udi-rhel9:3.31`](https://catalog.redhat.com/software/containers/devspaces/udi-rhel9)
-- [JBang](https://www.jbang.dev/) `0.142.0`
-- [`CamelJBang.java`](./CamelJBang.java) in `/home/tooling` (Camel JBang `4.18.3`, kamelets `4.18.0`)
+- [JBang](https://www.jbang.dev/) `0.143.0`
+- [`CamelJBang.java`](./CamelJBang.java) in `/home/tooling` (Camel JBang `4.22.2`, kamelets `4.22.2`)
 - Default workspace JDK **Java 21** via `USE_JAVA21=true` (UDI entrypoint sets `JAVA_HOME=/home/user/.java/current`; UDI default without this is Java 17)
 - Component `JAVA_TOOL_OPTIONS` with `-Djava.net.useSystemProxies=true` and `-Duser.home=/home/user` so every JVM (JBang, Camel, Maven) uses a writable home when the pod runs as userns uid 0 (JVM would otherwise pick `/root`)
 - One Devfile `postStart` command (`install-camel-cli-and-k8s-plugin`) that installs the Camel CLI and Kubernetes plugin, then symlinks `camel` into `${HOME}/.local/bin` (already on the UDI `PATH`). postStart exports are not inherited by later terminals, so env and PATH fixes live on the component / symlink instead of `export` in the script

@@ -19,9 +19,9 @@
 
 //JAVA 17+
 //REPOS central=https://repo1.maven.org/maven2
-//DEPS org.apache.camel:camel-bom:${camel.jbang.version:4.18.3}@pom
-//DEPS org.apache.camel:camel-jbang-core:${camel.jbang.version:4.18.3}
-//DEPS org.apache.camel.kamelets:camel-kamelets:${camel-kamelets.version:4.18.0}
+//DEPS org.apache.camel:camel-bom:${camel.jbang.version:4.22.2}@pom
+//DEPS org.apache.camel:camel-jbang-core:${camel.jbang.version:4.22.2}
+//DEPS org.apache.camel.kamelets:camel-kamelets:${camel-kamelets.version:4.22.2}
 
 package main;
 

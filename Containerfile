@@ -1,6 +1,6 @@
 FROM registry.redhat.io/devspaces/udi-rhel9:3.31
 
-ENV JBANG_VERSION=0.142.0
+ENV JBANG_VERSION=0.143.0
 ENV PATH="/home/tooling/.local/bin:${PATH}"
 
 # Install JBang into a user-writable path (no USER 0 / capset needed).
