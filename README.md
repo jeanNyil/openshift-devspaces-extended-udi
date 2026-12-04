@@ -5,7 +5,7 @@ This repository builds a custom Universal Developer Image for Red Hat OpenShift 
 ## What this image provides
 
 - Base image: [`registry.redhat.io/devspaces/udi-rhel9:3.31`](https://catalog.redhat.com/software/containers/devspaces/udi-rhel9)
-- [JBang](https://www.jbang.dev/) `0.143.0`
+- [JBang](https://www.jbang.dev/) `0.144.0`
 - [Gortex](https://github.com/zzet/gortex) `0.64.12` in `/home/tooling/.local/bin` (code-intelligence graph for Codex CLI / desktop app / VS Code extension + OpenCode/Cursor; `~/.codex/config.toml` covers CLI + desktop app)
 - [`CamelJBang.java`](./CamelJBang.java) in `/home/tooling` (Camel JBang `4.22.2`, kamelets `4.22.2`)
 - Default workspace JDK **Java 21** via `USE_JAVA21=true` (UDI entrypoint sets `JAVA_HOME=/home/user/.java/current`; UDI default without this is Java 17)

@@ -1,6 +1,6 @@
 FROM registry.redhat.io/devspaces/udi-rhel9:3.31
 
-ENV JBANG_VERSION=0.143.0
+ENV JBANG_VERSION=0.144.0
 ENV GORTEX_VERSION=v0.64.12
 ENV PATH="/home/tooling/.local/bin:${PATH}"
 
@@ -15,14 +15,14 @@ RUN mkdir -p /home/tooling/.local/bin \
 # Verifies SHA256 against checksums.txt; covers CLI + Codex desktop app (same ~/.codex/config.toml).
 RUN set -e; \
     case "${TARGETARCH:-amd64}" in \
-      amd64|x86_64) ARCH="x64" ;; \
+      amd64|x86_64) ARCH="amd64" ;; \
       arm64|aarch64) ARCH="arm64" ;; \
       *) echo "Unsupported architecture: ${TARGETARCH:-amd64}"; exit 1 ;; \
     esac; \
-    curl -fsSL -o /tmp/gortex.tar.gz "https://github.com/zzet/gortex/releases/download/${GORTEX_VERSION}/gortex-linux-${ARCH}.tar.gz"; \
+    curl -fsSL -o /tmp/gortex_linux_${ARCH}.tar.gz "https://github.com/zzet/gortex/releases/download/${GORTEX_VERSION}/gortex_linux_${ARCH}.tar.gz"; \
     curl -fsSL -o /tmp/checksums.txt "https://github.com/zzet/gortex/releases/download/${GORTEX_VERSION}/checksums.txt"; \
-    sha256sum --check --ignore-missing /tmp/checksums.txt; \
-    tar -xzf /tmp/gortex.tar.gz -C /tmp; \
+    (cd /tmp && sha256sum --check --ignore-missing checksums.txt); \
+    tar -xzf /tmp/gortex_linux_${ARCH}.tar.gz -C /tmp; \
     mv /tmp/gortex /home/tooling/.local/bin/gortex; \
     chmod +x /home/tooling/.local/bin/gortex; \
     gortex version
