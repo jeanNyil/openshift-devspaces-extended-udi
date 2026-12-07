@@ -107,8 +107,8 @@ commands:
       component: tools
       workingDir: ${PROJECT_SOURCE}
       commandLine: |
-        gortex daemon start --detach 2>&1 || true
-        gortex track ${PROJECT_SOURCE} 2>&1 || echo "WARN: gortex track failed, continuing" >&2
+        gortex daemon start --detach > /tmp/gortex-daemon-start.log 2>&1 || true
+        gortex track ${PROJECT_SOURCE} --loading-wait 30s 2>&1 || echo "WARN: gortex track failed, continuing" >&2
         gortex status 2>&1 | head -n 20 || true
         exit 0
 events:
