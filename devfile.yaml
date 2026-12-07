@@ -101,11 +101,22 @@ commands:
             || { echo "WARN: agent-home pull failed — keeping existing checkout" >&2; exit 0; }
         fi
         "$HOME/myGit/agent-home/bootstrap.sh"
+  - id: gortex-track
+    exec:
+      label: Track workspace for Gortex
+      component: tools
+      workingDir: ${PROJECT_SOURCE}
+      commandLine: |
+        gortex track ${PROJECT_SOURCE} 2>&1 || echo "WARN: gortex track failed, continuing" >&2
+        gortex status 2>&1 | head -n 20 || true
+        exit 0
 events:
   # Ordering: the postStart hook result is the LAST event's exit code, and an
   # explicit `exit` inside a command terminates the whole hook shell (see the
   # note in install-camel-cli-and-k8s-plugin). sync-agent-home is
-  # warn-and-skip when GitHub access is unavailable.
+  # warn-and-skip when GitHub access is unavailable. gortex-track is always
+  # failsafe (exit 0) so cloners without agent-home are never blocked.
   postStart:
     - install-camel-cli-and-k8s-plugin
     - sync-agent-home
+    - gortex-track
