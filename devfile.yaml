@@ -108,8 +108,12 @@ commands:
       workingDir: ${PROJECT_SOURCE}
       commandLine: |
         gortex daemon start --detach > /tmp/gortex-daemon-start.log 2>&1 || true
-        gortex track ${PROJECT_SOURCE} --loading-wait 30s 2>&1 || echo "WARN: gortex track failed, continuing" >&2
-        gortex status 2>&1 | head -n 20 || true
+        for i in 1 2 3 5 8; do
+          gortex track ${PROJECT_SOURCE} --loading-wait 30s 2>&1 && break
+          echo "WARN: gortex track attempt $i failed, retrying in ${i}s" >&2
+          sleep $i
+        done || echo "WARN: gortex track failed, continuing" >&2
+        gortex status --loading-wait 10s 2>&1 | head -n 20 || true
         exit 0
 events:
   # Ordering: the postStart hook result is the LAST event's exit code, and an
